@@ -1,27 +1,23 @@
-import useCounterStore from "./Stores/Store";
-
+import { data } from "./PseudoData";
+import "./App.css";
+import { useCartStore } from "./Stores/Store";
+import CartPage from "./components/Cart";
 function App() {
-  const counter = useCounterStore();
-  const decrement = () => {
-    if (counter.count === 0) {
-      counter.zeroTrap();
-    } else {
-      counter.decrement();
-    }
-  };
-
+  const addToCart = useCartStore((state) => state.addToCart);
   return (
-    <div>
-      <h1>Counter</h1>
-      <h3>Count : {counter.count}</h3>
-      <button type="button" onClick={counter.increment}>
-        +
-      </button>
-      <br />
-      <button type="button" onClick={decrement}>
-        -
-      </button>
-    </div>
+    <main>
+      <div>
+        {data.map((prod, index) => (
+          <div key={index}>
+            <h2>{prod.name}</h2> <p>{prod.price}</p>
+            <button type="button" onClick={() => addToCart(prod)}>
+              Add to cart
+            </button>
+          </div>
+        ))}
+      </div>
+      <CartPage />
+    </main>
   );
 }
 
